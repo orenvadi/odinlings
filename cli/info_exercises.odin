@@ -514,5 +514,111 @@ numbers.
 
 'return strconv.parse_int(text) or_else 50' falls back to 50.`,
 		},
+		// ------------------------------------------------------------ 16_distinct
+		{
+			name = "distinct1",
+			dir = "16_distinct",
+			mode = .Test,
+			hint = `
+Write 'Meters :: distinct f64' and 'Feet :: distinct f64'. Then the compiler
+complains that 'jump' is Feet but 'add_distances' wants Meters: pass
+'feet_to_meters(jump)' instead.`,
+		},
+		// ------------------------------------------------------------ 17_bit_sets
+		{
+			name = "bit_sets1",
+			dir = "17_bit_sets",
+			mode = .Test,
+			hint = `
+'editor -= {.Execute}' takes Execute out of the set.
+
+'a & b' is the intersection of two sets: what is in both of them.`,
+		},
+		// ------------------------------------------------------------ 18_parapoly
+		{
+			name = "parapoly1",
+			dir = "18_parapoly",
+			mode = .Test,
+			hint = `
+Write 'contains :: proc(list: []$T, x: T) -> bool'.
+
+In 'sum', the total must have the element type: 'total: T'.`,
+		},
+		{
+			name = "parapoly2",
+			dir = "18_parapoly",
+			mode = .Test,
+			hint = `
+'Stack' takes two parameters, the element type and the capacity:
+'Small_Int_Stack :: Stack(int, 3)'.
+
+In 'pop', 's.count -= 1' and read the item at the new count:
+'item = s.items[s.count]'.`,
+		},
+		// ------------------------------------------------------------ 19_compile_time
+		{
+			name = "when1",
+			dir = "19_compile_time",
+			hint = `
+1024 is 16 * 64, so 'BUFFER_SIZE :: 1024' passes the #assert.
+
+Replace 'if ODIN_OS == .JS' with 'when ODIN_OS == .JS'. On every other
+platform the branch is thrown away before it is type checked.`,
+		},
+		// ------------------------------------------------------------ 20_casts
+		{
+			name = "casts1",
+			dir = "20_casts",
+			mode = .Test,
+			hint = `
+'transmute(u32)f' keeps the bits of the float.
+
+0x3f80_0000 is stored lowest byte first: 0x00, 0x00, 0x80, 0x3f.
+
+Pass 'f64(count)' (or 'auto_cast count') to 'takes_f64'.`,
+		},
+		// ------------------------------------------------------------ 21_bit_fields
+		{
+			name = "bit_fields1",
+			dir = "21_bit_fields",
+			mode = .Test,
+			hint = `
+5 + 7 + 5 is 17 bits, one too many for a u16. Give 'g' 6 bits.
+
+Write the header from the right: version 1 is '01', .Ack is 2, which is '010'
+in 3 bits, urgent is '1' and the unused bits are '00'. Together:
+0b0010_1001.`,
+		},
+		// ------------------------------------------------------------ 22_matrices
+		{
+			name = "matrices1",
+			dir = "22_matrices",
+			mode = .Test,
+			hint = `
+For the rotation, the first column must be (0, 1) and the second (-1, 0):
+the rows are '0, -1,' and '1, 0,'.
+
+'b' must be 'matrix[3, 2]f32' with the rows '1, 0,', '0, 1,' and '1, 1,'.`,
+		},
+		// ------------------------------------------------------------ 23_soa
+		{
+			name = "soa1",
+			dir = "23_soa",
+			mode = .Test,
+			hint = `
+Write 'Particles :: #soa[4]Particle'.`,
+		},
+		// ------------------------------------------------------------ quiz3
+		{
+			name = "quiz3",
+			dir = "quizzes",
+			mode = .Test,
+			track_memory = true,
+			hint = `
+1. The weight may be exactly MAX_WEIGHT, so '>=' should be '>'.
+2. 'added += 1' runs before we know the item was added. Move it after the
+   'or_return' line.
+3. 'clear' empties the dynamic array but keeps its memory. Use 'delete'.`,
+		},
 	}
 }

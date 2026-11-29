@@ -10,6 +10,13 @@ you learn the core of the language: variables and types, procedures, control flo
 arrays, structs, enums and unions, pointers, slices, dynamic arrays and maps,
 manual memory management, strings and error handling.
 
+This fork builds on [logan-larson/odinlings](https://github.com/logan-larson/odinlings)
+and adds topics 16 to 23 and quiz 3 about the Odin features that Go doesn't
+have: distinct types, bit sets, parametric polymorphism with compile-time
+values, `when`/`#assert`/`#config`, `transmute` and `auto_cast`, bit fields,
+matrices and `#soa` arrays. Their comments compare Odin with Go where that
+helps.
+
 Odinlings is inspired by [rustlings](https://github.com/rust-lang/rustlings) and
 [ziglings](https://codeberg.org/ziglings/exercises).
 
@@ -25,7 +32,7 @@ Odinlings is inspired by [rustlings](https://github.com/rust-lang/rustlings) and
 ## Getting started
 
 ```sh
-git clone https://github.com/logan-larson/odinlings
+git clone https://github.com/orenvadi/odinlings
 cd odinlings
 ./build.sh          # on Windows: build.bat
 ./odinlings         # on Windows: odinlings
