@@ -1,61 +1,142 @@
-# odinlings 
-small exercises for learning Odin
+# Odinlings
 
+Small exercises to get you used to reading and writing [Odin](https://odin-lang.org) code.
 
+Odinlings hands you a series of tiny programs that are broken in some way: they
+don't compile, they crash, they print the wrong thing or their tests fail. You fix
+them one by one, and the `odinlings` tool watches your files, re-checks the current
+exercise every time you save, and shows you what the compiler said. Along the way
+you learn the core of the language: variables and types, procedures, control flow,
+arrays, structs, enums and unions, pointers, slices, dynamic arrays and maps,
+manual memory management, strings and error handling.
 
-# build instrutions
+This fork builds on [logan-larson/odinlings](https://github.com/logan-larson/odinlings)
+and adds topics 16 to 23 and quiz 3 about the Odin features that Go doesn't
+have: distinct types, bit sets, parametric polymorphism with compile-time
+values, `when`/`#assert`/`#config`, `transmute` and `auto_cast`, bit fields,
+matrices and `#soa` arrays. Their comments compare Odin with Go where that
+helps.
 
-[install the Odin compiler](https://odin-lang.org/docs/install/)
+Odinlings is inspired by [rustlings](https://github.com/rust-lang/rustlings) and
+[ziglings](https://codeberg.org/ziglings/exercises).
 
-```
-git clone https://github.com/serpens8888/odinlings.git
+## Requirements
+
+- **Odin `dev-2026-10` or newer.** See [Installing Odin](https://odin-lang.org/docs/install/).
+  `odin` must be on your `PATH`, or set the `ODIN` environment variable to the
+  compiler's path.
+- **git**, to get the exercises (and to reset them).
+- A terminal. Colours and clickable file paths work in most modern terminals,
+  including Windows Terminal.
+
+## Getting started
+
+```sh
+git clone https://github.com/orenvadi/odinlings
 cd odinlings
-odin build .
-```
-windows:
-```./init.bat```
-
-linux/mac:
-```
-chmod +x init.sh
-./init.sh
+./build.sh          # on Windows: build.bat
+./odinlings         # on Windows: odinlings
 ```
 
-# odin for go programmers
+Then open the `odinlings` directory in your editor and follow the instructions in
+the terminal. The path of the current exercise is always shown under the progress
+bar.
 
-exercises 28 to 47 cover the features odin has and go doesn't (or does very differently).
-the comments in them compare odin with go:
+Each exercise lives in its own directory, for example
+`exercises/01_variables/variables1/variables1.odin`. In Odin a directory is a
+package, so every exercise is a complete little program. You can also build and run
+one yourself:
 
-| # | topic | # | topic |
-|---|---|---|---|
-| 28 | defer runs at the end of a scope | 38 | using (embedding, ^Player as ^Entity) |
-| 29 | distinct types vs aliases | 39 | or_return / or_else instead of `if err != nil` |
-| 30 | enumerated arrays `[Enum]T` | 40 | Maybe(T) and `#no_nil` unions |
-| 31 | bit_set | 41 | manual memory: new/free, make/delete, [dynamic], map |
-| 32 | array programming and swizzling | 42 | the context, allocators, temp_allocator |
-| 33 | matrix types | 43 | #soa (structure of arrays) |
-| 34 | procedure groups (overloading) | 44 | when, #assert, #config |
-| 35 | default values and named arguments | 45 | cast, transmute, auto_cast, `---` |
-| 36 | generic procedures `$T`, `$N`, where | 46 | bit_field |
-| 37 | generic structs `Stack($T, $N)` | 47 | quiz 2 |
+```sh
+odin run exercises/01_variables/variables1
+odin test exercises/03_procedures/procedures2   # exercises with tests
+```
 
-# using odinlings
-these commands will only work in the odinlings root folder
+## Watch mode
 
-use ```./odinlings curr``` to see the current exercise
+Running `odinlings` without arguments starts watch mode. It checks the current
+exercise, shows the result, and checks it again every time you save the file. Once
+an exercise passes you can keep experimenting with it, and move on when you're
+ready. These keys work in watch mode (no need to press Enter):
 
-use ```./odinlings run``` to build and run the current exercise
+| Key | Action |
+| --- | --- |
+| `n` | Move on to the next exercise (once the current one passes) |
+| `h` | Show a hint for the current exercise |
+| `l` | Open the list of all exercises |
+| `x` | Reset the current exercise (asks first) |
+| `r` | Check the exercise again (only with `-manual-run`) |
+| `q` | Quit |
 
-use ```./odinlings next``` to select the next exercise  
+In the list, move with `j`/`k` or the arrow keys, jump to the first or last
+exercise with `g`/`G`, press `Enter` or `c` to continue at the selected exercise,
+`r` to reset it, and `q` to go back.
 
-use ```./odinlings prev``` to select the previous exercist  
+## Commands
 
-use ```./odinlings goto <number>``` to go to a specific exercise  
+| Command | What it does |
+| --- | --- |
+| `odinlings` | Start watch mode |
+| `odinlings -manual-run` | Watch mode without watching files; press `r` to check |
+| `odinlings run [NAME]` | Check an exercise once (default: the current one) |
+| `odinlings hint [NAME]` | Show the hint of an exercise |
+| `odinlings reset NAME` | Undo your changes to an exercise (uses `git checkout`) |
+| `odinlings check-all` | Check every exercise and update your progress |
+| `odinlings list` | List all exercises and whether they are done |
+| `odinlings dev check` | Validate the exercises and solutions (for contributors) |
+| `odinlings help` | Show the usage |
 
+Add `-no-color` to any command to turn off colours and links. The `NO_COLOR`
+environment variable is honoured too.
 
-```./odinlings curr``` will give you the path of the current exercise file,
-open it in your favorite text editor and try to fix the errors.
+## How exercises are checked
 
-if you get stuck there are solved versions in the solutions folder   
-the provided solutions are not the only way to solve the problems
+An exercise passes when:
 
+- it compiles with `-vet-unused` (unused variables and imports are errors) and
+  `-warnings-as-errors`, and
+- it runs and exits successfully, printing exactly the expected output if the
+  exercise expects one, or
+- for exercises with tests, all of its `@(test)` procedures pass under `odin test`.
+
+Some exercises also fail when they leak memory. The test runner then shows where
+the leaked memory was allocated.
+
+Your progress is stored in `.odinlings-state.txt`, and compiled exercises go into
+`.odinlings/`. Both are ignored by git. To start over, delete
+`.odinlings-state.txt` and reset the exercises with `git checkout -- exercises`.
+
+Reference solutions are in `solutions/`. Try not to peek before you've solved an
+exercise; Odinlings shows the path of the solution once your version passes.
+
+## Troubleshooting
+
+- **"Could not run the Odin compiler"**: make sure `odin version` works in the same
+  terminal, or set `ODIN=/path/to/odin`.
+- **"odinlings needs Odin dev-2026-10 or newer"**: update Odin. Odin is still
+  changing quickly, and the exercises follow the current release.
+- **Saving a file doesn't trigger a check**: some editors save in unusual ways.
+  Start Odinlings with `./odinlings -manual-run` and press `r` to check.
+- **`reset` fails**: resetting uses `git checkout`, so it only works inside a git
+  clone. If you committed your own changes, `reset` brings back your last commit
+  rather than the original exercise.
+- **The terminal looks wrong after a crash**: run `reset` (the shell command) to
+  restore the terminal settings.
+- Run only one `odinlings` at a time in a checkout; they share the progress file
+  and the build directory.
+
+## Editor setup
+
+Install [OLS](https://github.com/DanielGavin/ols), the Odin language server, for
+completions and errors in your editor. In VS Code, install the recommended
+"Odin Language" extension (`DanielGavin.ols`). The repository contains a minimal
+`ols.json`.
+
+## Contributing
+
+Found a mistake, a confusing explanation, or have an idea for an exercise? Issues
+and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Odinlings is available under the MIT license. See [LICENSE](LICENSE).
